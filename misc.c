@@ -95,8 +95,6 @@ int chldrn(int proc_nr, int level)
 	    children++;
             children = children + chldrn(i, level);
 	}
-    if (children == 0 && level >= 0)
-	children = 1;
 	
     return children;
 }
@@ -134,7 +132,7 @@ int do_whoMaxDesc(void)
     int level = m_in.m1_i1;
     int maxChildren = 0;
     pid_t found = -1;
-    for (int proc_nr = 1; proc_nr <= NR_PROCS; proc_nr++)
+    for (int proc_nr = 128; proc_nr <= NR_PROCS; proc_nr++)
     {
         if (mproc[proc_nr].mp_flags & IN_USE)
         {
