@@ -15,16 +15,16 @@ for (int i=0; i<2; i++)
 
     }
    } 
-sleep(1);
+sleep(2);
 }
 
 
 void dziecko()
 {
-for (int i=0; i<3; i++)
+for (int i=0; i<2; i++)
    {
     if (fork() == 0){
-	
+	wnuczek();
 	return;
     }
     else 
@@ -32,7 +32,7 @@ for (int i=0; i<3; i++)
 
     }
    } 
-   sleep(5);
+   sleep(2);
 
 }
 
@@ -47,20 +47,20 @@ a = atoi(argv[1]);
 message m;
 m.m1_i1 = a;
 
-for (int i=0; i<30; i++)
+for (int i=0; i<10; i++)
    {
     if (fork() == 0){
-	
+	dziecko();
 	return 0;
     }
     else 
     {
 
     }
-   }
+   } 
 
 
-sleep(2);
+sleep(4);
 
 int ret = _syscall( PM_PROC_NR, MAXDESC, & m );
 printf( "procesy: %d\n", ret );
