@@ -91,7 +91,7 @@ int chldrn(int proc_nr, int level)
         return 0;
     level--;
     for (int i = 128; i <= NR_PROCS; i++)
-        if ((mproc[i].mp_flags & IN_USE) && (mproc[i].mp_parent == proc_nr)) {
+        if ((mproc[i].mp_flags & IN_USE) && (mproc[i].mp_parent == proc_nr) && (i != proc_nr)) {
 	    children++;
             children = children + chldrn(i, level);
 	}
