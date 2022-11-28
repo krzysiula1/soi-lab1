@@ -21,7 +21,7 @@ sleep(2);
 
 void dziecko()
 {
-for (int i=0; i<2; i++)
+for (int i=0; i<3; i++)
    {
     if (fork() == 0){
 	wnuczek();
@@ -61,6 +61,7 @@ for (int i=0; i<10; i++)
 
 
 sleep(4);
+
 
 int ret = _syscall( PM_PROC_NR, MAXDESC, & m );
 printf( "procesy: %d\n", ret );
