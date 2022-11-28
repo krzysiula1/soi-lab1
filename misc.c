@@ -88,11 +88,16 @@ int chldrn(int proc_nr, int level)
 {
     int children = 0;
     if (level == 0)
-        return 1;
+        return 0;
     level--;
-    for (int i = 2; i <= NR_PROCS; i++)
-        if ((mproc[i].mp_flags & IN_USE) && (mproc[i].mp_parent == proc_nr))
+    for (int i = 128; i <= NR_PROCS; i++)
+        if ((mproc[i].mp_flags & IN_USE) && (mproc[i].mp_parent == proc_nr)) {
+	    children++;
             children = children + chldrn(i, level);
+	}
+    if (children == 0 && level >= 0)
+	children = 1;
+	
     return children;
 }
 
@@ -104,7 +109,7 @@ int do_maxDesc(void)
 {
     int level = m_in.m1_i1;
     int maxChildren = 0;
-    for (int proc_nr = 2; proc_nr <= NR_PROCS; proc_nr++)
+    for (int proc_nr = 128; proc_nr <= NR_PROCS; proc_nr++)
     {
         if (mproc[proc_nr].mp_flags & IN_USE)
         {
@@ -129,7 +134,7 @@ int do_whoMaxDesc(void)
     int level = m_in.m1_i1;
     int maxChildren = 0;
     pid_t found = -1;
-    for (int proc_nr = 2; proc_nr <= NR_PROCS; proc_nr++)
+    for (int proc_nr = 1; proc_nr <= NR_PROCS; proc_nr++)
     {
         if (mproc[proc_nr].mp_flags & IN_USE)
         {
@@ -138,6 +143,9 @@ int do_whoMaxDesc(void)
             {
                 maxChildren = children;
 		found = mproc[proc_nr].mp_pid;
+		printf( "proc_nr: %d\n", proc_nr );
+		printf( "mp_pid: %d\n", found );
+
             }
         }
     }
